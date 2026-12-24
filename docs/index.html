@@ -174,11 +174,11 @@
     <h1><span>One app on the VPN.</span> <span>Not your whole Mac.</span></h1>
     <p class="lede">VPNonly lives in your menu bar. Switch an app on and it goes through your VPN, while everything else on your Mac stays on your normal connection.</p>
     <div class="cta">
-      <a class="btn" href="https://dodo.pe/get-vpnonly" data-goatcounter-click="buy-home">Buy for Apple Silicon — $19</a>
+      <a class="btn" href="https://dodo.pe/get-vpnonly" data-goatcounter-click="buy-home">Buy for Mac — $19</a>
       <a href="#how">or see how it works</a>
     </div>
     <p class="mac-note">It's a Mac app. Buy on your phone and the licence key and download link arrive by email, ready for your Mac.</p>
-    <p class="terms">$19 once for 2 Macs · 14-day refund · Apple Silicon · bring your own VPN</p>
+    <p class="terms">$19 once for 2 Macs · 14-day refund · Apple Silicon and Intel · bring your own VPN</p>
   </div>
 
   <figure class="shot">
@@ -291,6 +291,10 @@
     <p class="intro">Most people switch on one or two apps. These guides cover the common setups, and there are more on the guides page.</p>
     <div class="cases">
 <!--HOME-GUIDES-->
+      <a class="case" href="guides/wireguard-app-split-tunneling-mac.html">
+        <span class="ic"><svg aria-hidden="true"><use href="#wireguard"/></svg></span>
+        <span><b>Already using the WireGuard app? <i class="tag">New</i></b><span>It picks traffic by address, never by app. Import the same config into VPNonly and choose which apps use it.</span><em>Can the WireGuard app split-tunnel by app on a Mac?</em></span>
+      </a>
       <a class="case" href="guides/torrent-vpn-only-mac.html">
         <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5v11M7.5 10.5 12 15l4.5-4.5"/><path d="M4 15.5v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg></span>
         <span><b>Your torrent app, with a kill switch</b><span>qBittorrent or Transmission goes through the VPN and is blocked if the tunnel drops. The rest of your Mac keeps its full speed.</span><em>Torrents through the VPN on a Mac, and nothing else</em></span>
@@ -310,10 +314,6 @@
       <a class="case" href="guides/mullvad-proton-split-tunneling-mac.html">
         <span class="ic"><svg aria-hidden="true"><use href="#wireguard"/></svg></span>
         <span><b>Mullvad, Proton or your own server</b><span>Drop in a WireGuard config from your provider and pick the apps that use it. Your VPN's own app can stay closed.</span><em>Split tunneling with Mullvad, Proton, IVPN or your own server</em></span>
-      </a>
-      <a class="case" href="guides/whole-mac-on-vpn.html">
-        <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5 12 4l8 6.5V19a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M9.8 20v-5.2h4.4V20"/></svg></span>
-        <span><b>Your bank and calls stay home</b><span>A normal VPN sends everything abroad, so banks ask questions and calls lag. Leave those alone and move only the app that needs it.</span><em>Why does my whole Mac go through the VPN?</em></span>
       </a>
 <!--/HOME-GUIDES-->
     </div>
@@ -413,9 +413,8 @@
     <div>
       <h2>What it can't do yet</h2>
       <ul class="limits">
-        <li>Apple Silicon Macs only.</li>
         <li>Safari and other browsers built on Apple's WebKit, like Orion, can't be routed, so VPNonly won't switch them on. WebKit hands their connections to separate system processes, so they never carry the app's identity. Chrome, Firefox, Arc, Brave and Helium all work.</li>
-        <li>Connections are tunneled, but DNS lookups still go through your normal resolver. If you need to hide which sites you visit from your ISP, this isn't the right tool yet.</li>
+        <li>DNS is all or nothing. macOS looks names up for every app in one place, so VPNonly can send all of the Mac's lookups through the VPN or none, not just one app's. It's off until you turn it on.</li>
         <li>Moving an app in or out drops its open connections. Most apps reconnect on their own, but a large upload would start over.</li>
         <li>It isn't signed by Apple yet, so you allow it once in System Settings on first launch. <a href="install.html">Here's the full setup guide.</a></li>
       </ul>
@@ -426,7 +425,7 @@
         <dt>Do I need my VPN's own app running?</dt>
         <dd>No, keep it closed. VPNonly connects to your provider's servers directly.</dd>
         <dt>Which providers work?</dt>
-        <dd>For NordVPN, paste an access token and the app does the rest. For Mullvad, Proton, IVPN, AirVPN or your own server, download a WireGuard config and drop it in.</dd>
+        <dd>For NordVPN, paste an access token and pick a country, a city, or the fastest server near you. For Mullvad, Proton, IVPN, AirVPN or your own server, download a WireGuard config and drop it in.</dd>
         <dt>Why does it want my password?</dt>
         <dd>Firewall rules need admin rights. It asks on first setup and when a security-sensitive engine update needs approval. The exact engine in every release is <a href="https://github.com/kanishkdan/vpnonly/tree/main/app-engine">open source on GitHub</a>, so you can read every privileged line before you trust it.</dd>
         <dt>Do you collect anything?</dt>
@@ -443,7 +442,7 @@
     <img src="img/vpnonly.png" alt="" width="72" height="72">
     <h2>Put one app on the VPN.</h2>
     <p class="sub">$19 once for 2 Macs. No subscription, and a 14-day refund.</p>
-    <a class="btn" href="https://dodo.pe/get-vpnonly" data-goatcounter-click="buy-home-end">Buy for Apple Silicon — $19</a>
+    <a class="btn" href="https://dodo.pe/get-vpnonly" data-goatcounter-click="buy-home-end">Buy for Mac — $19</a>
     <p class="small">Prefer the terminal? <a href="https://github.com/kanishkdan/vpnonly#install">The CLI is free and open source</a>, and works with any WireGuard provider.</p>
   </div>
 </section>
@@ -459,7 +458,7 @@
   <a href="terms.html">Terms &amp; privacy</a>
 </footer>
 <div class="buybar" hidden>
-  <span><b>VPNonly</b> · $19 · Apple Silicon</span>
+  <span><b>VPNonly</b> · $19 once</span>
   <a class="btn" href="https://dodo.pe/get-vpnonly" data-goatcounter-click="buy-bar-home">Get it</a>
 </div>
 
